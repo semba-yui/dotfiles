@@ -93,11 +93,11 @@
     "git-worktree-runner": {
       "flake": false,
       "locked": {
-        "lastModified": 1794352436,
-        "narHash": "sha256-TFPeFpPZJMFcgsg/wZkTenHd5a2y1pLpsVM42QVv7aw=",
+        "lastModified": 1794942829,
+        "narHash": "sha256-u2UNjVFtOY2Lb8USOxoUqG1+C2Oe+qboeZRDEGhFj3E=",
         "owner": "coderabbitai",
         "repo": "git-worktree-runner",
-        "rev": "d45084742691d2dc3a670f89da6e8df24c7ac12e",
+        "rev": "18c0b1b8ce3ff75726d7832bc8e59b6d21543596",
         "type": "github"
       },
       "original": {
@@ -113,11 +113,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794865930,
-        "narHash": "sha256-a3My+u9CEwEFmuGXb3PV9COj7Gd8o28b19TvtDiKPfg=",
+        "lastModified": 1794943534,
+        "narHash": "sha256-zcesV5jTNOXQcl2g5GmSgAHyHoB+k3fYzb6qvxIiSNQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "9d7ba6bef3904a018d38b92f83132eaf01eb8ef3",
+        "rev": "85fd77643c6b217d2111aeec09f7b31fb23dba24",
         "type": "github"
       },
       "original": {
@@ -130,11 +130,11 @@
     "homebrew-k1low-tap": {
       "flake": false,
       "locked": {
-        "lastModified": 1794550109,
-        "narHash": "sha256-61kjrMwLDfUNxzbDHac94iceP3mtNErElvDhTpT7SBU=",
+        "lastModified": 1794927146,
+        "narHash": "sha256-ld0GvNMiCFZMX93QrHKkBGlL7xvGeq/NPVdegoFEcFA=",
         "owner": "k1LoW",
         "repo": "homebrew-tap",
-        "rev": "7c976c5b69c90b42b757d04dbcad0489861e1a78",
+        "rev": "21771c85cd3d5de5acb27105c1211c8732bcc15e",
         "type": "github"
       },
       "original": {
