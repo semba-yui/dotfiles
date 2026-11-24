@@ -48,6 +48,13 @@
       flake = false;
     };
 
+    # Claude Code の応答が英語主体なら日本語で書き直させる hook。上流は tag を打っていないため
+    # rev で固定し、更新は rev の書き換えで行う。
+    claude-code-japanese-guard = {
+      url = "github:minorun365/claude-code-japanese-guard/2b4965f31b8859ec71dea06395a0aecf15e68da1";
+      flake = false;
+    };
+
     # Agent skill の配置は agent-skills-nix の Home Manager モジュールに任せる。
     # 上流は tag を打っていないため rev で固定する。
     agent-skills = {

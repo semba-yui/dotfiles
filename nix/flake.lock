@@ -38,6 +38,23 @@
         "type": "github"
       }
     },
+    "claude-code-japanese-guard": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794482980,
+        "narHash": "sha256-pdHTv2Amp/CWJaVGrdHuIvfDtABH54zt+U0A8b1bvsQ=",
+        "owner": "minorun365",
+        "repo": "claude-code-japanese-guard",
+        "rev": "2b4965f31b8859ec71dea06395a0aecf15e68da1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "minorun365",
+        "repo": "claude-code-japanese-guard",
+        "rev": "2b4965f31b8859ec71dea06395a0aecf15e68da1",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -274,6 +291,7 @@
     "root": {
       "inputs": {
         "agent-skills": "agent-skills",
+        "claude-code-japanese-guard": "claude-code-japanese-guard",
         "gh-stack": "gh-stack",
         "git-worktree-runner": "git-worktree-runner",
         "home-manager": "home-manager",

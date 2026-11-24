@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -12,6 +13,21 @@ let
     type = "command";
     command = "afplay /System/Library/Sounds/${name}.aiff";
     async = true;
+  };
+
+  # 上流の shebang は /usr/bin/env python3 で、起動元の PATH 次第で macOS 付属の python3 に当たるため、
+  # Nix の python3 に固定する。
+  japaneseGuardHookScript = pkgs.runCommand "japanese-guard.py" { } ''
+    substitute ${inputs.claude-code-japanese-guard}/hooks/japanese-guard.py $out \
+      --replace-fail '#!/usr/bin/env python3' '#!${lib.getExe pkgs.python3}'
+    chmod +x $out
+  '';
+
+  # command に store パスを書くと、版を上げるたびに merge-claude-settings.jq が古い hook を残すため、
+  # home.file で固定パスに置いたスクリプトを指す。
+  japaneseGuardHook = {
+    type = "command";
+    command = "~/.claude/hooks/japanese-guard.py";
   };
 
   # 版は Nix で固定できず Claude Code のキャッシュが持つため、上流に追従させて端末間の差を残さない。
@@ -77,8 +93,8 @@ let
       storybook = githubMarketplace "storybookjs/mcp";
     };
 
-    # 待ち状態の種類を音で聞き分けられるようにする。
     hooks = {
+      # 待ち状態の種類を音で聞き分けられるようにする。
       Notification = [
         {
           matcher = "idle_prompt";
@@ -89,7 +105,19 @@ let
           hooks = [ (playSystemSound "Ping") ];
         }
       ];
-      Stop = [ { hooks = [ (playSystemSound "Funk") ]; } ];
+      # 「次の一手」の箱は画面に出てからでは差し戻せないため、ツール呼び出しの時点で止める。
+      # matcher を wrap_up だけにすると完全一致として扱われ、MCP の接頭辞が付いた実際の名前に当たらない。
+      PreToolUse = [
+        {
+          matcher = "mcp__.*__wrap_up";
+          hooks = [ japaneseGuardHook ];
+        }
+      ];
+      # 通知音のグループへ足すと、適用済みの settings.json に元のグループが残り、通知音が二重に鳴る。
+      Stop = [
+        { hooks = [ (playSystemSound "Funk") ]; }
+        { hooks = [ japaneseGuardHook ]; }
+      ];
     };
 
     permissions = {
@@ -166,6 +194,8 @@ in
     source = config.lib.file.mkOutOfStoreSymlink "${repositoryDirectory}/claude/.claude/rules/pstack-models.md";
     force = true;
   };
+
+  home.file.".claude/hooks/japanese-guard.py".source = japaneseGuardHookScript;
 
   # 本体とランチャーは公式の自動更新に任せ、共有する指示だけを配置する。
   home.file.".claude/CLAUDE.md".source = ../../../../claude/.claude/CLAUDE.md;
