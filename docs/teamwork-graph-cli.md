@@ -65,7 +65,7 @@ dotfiles build LCDEV0215
 dotfiles switch LCDEV0215
 ```
 
-配置される skill は `nix/modules/home/programs/agent-skills.nix` が `skills/` 直下の 1 段だけを探索して選びます。上流が skill を追加・改名した場合は `~/.claude/skills/` の差分で確認します。
+配置される skill は `nix/modules/home/programs/teamwork-graph-cli.nix` が `skills/` 直下の 1 段から選び、`twg-setup` だけを外します。上流が skill を追加・改名した場合は `~/.claude/skills/` の差分で確認します。
 
 ## 所有権が競合するコマンド
 
@@ -76,6 +76,8 @@ dotfiles switch LCDEV0215
 - `twg skills install`
 - `twg upkeep enable`
 - `twg uninstall`
+
+同じ理由で、公式インストーラによる導入・更新を agent に促す `twg-setup` skill も配りません。
 
 認証操作には `twg login`、`twg auth refresh`、`twg logout` を使用します。
 

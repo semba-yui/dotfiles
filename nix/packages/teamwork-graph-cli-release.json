@@ -1,9 +1,9 @@
 {
-  "version": "1.3.9",
+  "version": "1.5.0",
   "artifacts": {
     "aarch64-darwin": {
-      "url": "https://teamwork-graph.atlassian.com/cli/twg-darwin-arm64-v1.3.9",
-      "hash": "sha256-IBIc5Zr7p4voOGb0L9RHBejFxEbOiBVnuCsAV9kG3pA="
+      "url": "https://teamwork-graph.atlassian.com/cli/twg-darwin-arm64-v1.5.0",
+      "hash": "sha256-LwimiyobS/m4JXJ8qxvNQmyzJJrR/NNop9w5fsFvG60="
     }
   }
 }

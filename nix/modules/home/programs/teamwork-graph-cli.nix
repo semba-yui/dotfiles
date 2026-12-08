@@ -15,6 +15,11 @@ let
       exec ${lib.getExe teamworkGraphCliBinary} "$@"
     '';
   };
+  # enableAll ではなく一覧を上流から作るのは、twg-setup だけを外すため。
+  # 一覧を手で持つと、上流が rev を上げて追加した skill が黙って抜ける。
+  twgCliSkills = lib.attrNames (
+    lib.filterAttrs (_: type: type == "directory") (builtins.readDir "${inputs.twg-cli}/skills")
+  );
 in
 {
   imports = [ ./agent-skills.nix ];
@@ -28,6 +33,8 @@ in
       subdir = "skills";
       filter.maxDepth = 1;
     };
-    skills.enableAll = [ "twg-cli" ];
+    # twg-setup は公式インストーラで CLI と skills を入れ直す手順を agent に促し、
+    # Nix の release lock と flake 入力が持つべきものを書き換えてしまうため配らない。
+    skills.enable = lib.remove "twg-setup" twgCliSkills;
   };
 }

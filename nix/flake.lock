@@ -331,17 +331,17 @@
     "twg-cli": {
       "flake": false,
       "locked": {
-        "lastModified": 1789074562,
-        "narHash": "sha256-pf6tuDILi1b5hCZO5CJ3nUcLXn7WKIEiE/KER8k3l9M=",
+        "lastModified": 1795732503,
+        "narHash": "sha256-bXkLkMxs/GvWJruXHb2R71OlIH6t5drQS5Z8NY6Azds=",
         "owner": "atlassian",
         "repo": "twg-cli",
-        "rev": "35710745f766fd19953d2a8a86e27cd193996598",
+        "rev": "1776e13ecabe7d9e35c9e44a0cfc073abd650256",
         "type": "github"
       },
       "original": {
         "owner": "atlassian",
         "repo": "twg-cli",
-        "rev": "35710745f766fd19953d2a8a86e27cd193996598",
+        "rev": "1776e13ecabe7d9e35c9e44a0cfc073abd650256",
         "type": "github"
       }
     },
