@@ -1,11 +1,8 @@
 {
   homebrew = {
     casks = [
-      "antigravity"
-      "antigravity-cli"
       "chatgpt"
       "claude"
-      "discord"
       "drawio"
       "figma"
       "fork"
@@ -21,7 +18,6 @@
       "orbstack"
       "raycast"
       "slack"
-      "terminal-browser"
       "zed"
       "zoom"
     ];

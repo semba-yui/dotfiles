@@ -16,7 +16,8 @@ _: {
     userSettings = {
       vim_mode = false;
       base_keymap = "VSCode";
-      load_direnv = "shell_hook";
+      # Home Manager は既存設定にマージするため、省略すると以前の shell_hook が残る。
+      load_direnv = "disabled";
       hour_format = "hour24";
 
       ui_font_size = 14;

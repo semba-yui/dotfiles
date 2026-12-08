@@ -59,10 +59,6 @@ in
           "claude"
           "codex"
         ];
-
-        # terminal-browser がペイン内に Chromium を描画するのに必要。Ghostty は
-        # Kitty graphics protocol を解釈できるため、有効にしても通常のペインは変わらない。
-        kitty_graphics = true;
       };
 
       keys = {
@@ -73,26 +69,6 @@ in
         # gtr が作った既存 checkout をワークスペース化する入口として、
         # 空いた prefix+shift+g を「開く」側に割り当てる。
         open_worktree = "prefix+shift+g";
-
-        command = [
-          # diff レビュー用サイドバー（エージェントへ行コメントを送り返せる）。
-          {
-            key = "prefix+alt+r";
-            type = "plugin_action";
-            command = "persiyanov.reviewr.toggle";
-          }
-          # 上流の herdr プラグインはこの 1 行を呼ぶだけで、導入時に curl | bash で本体を入れ直す。
-          # 本体は Homebrew cask に一本化したいので、プラグインを介さず shell で直接呼ぶ。
-          # shell のコマンドはペインの外で切り離して動き、HERDR_ENV と HERDR_PANE_ID を受け取らない。
-          # それがないと分割するペインを herdr に問い合わせず Ghostty から探して失敗するため、
-          # フォーカス中のペインを渡す。
-          {
-            key = "prefix+alt+b";
-            type = "shell";
-            command = ''HERDR_ENV=1 HERDR_PANE_ID="$HERDR_ACTIVE_PANE_ID" terminal-browser open --split right'';
-            description = "ブラウザを右スプリットで開く";
-          }
-        ];
       };
     };
   };

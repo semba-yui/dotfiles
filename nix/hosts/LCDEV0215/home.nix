@@ -11,7 +11,6 @@
     ../../modules/home/programs/claude-code.nix
     ../../modules/home/programs/codex.nix
     ../../modules/home/programs/delta.nix
-    ../../modules/home/programs/direnv.nix
     ../../modules/home/programs/eza.nix
     ../../modules/home/programs/fd.nix
     ../../modules/home/programs/fish.nix
@@ -21,7 +20,6 @@
     ../../modules/home/programs/git-worktree-runner.nix
     ../../modules/home/programs/github-copilot-cli.nix
     ../../modules/home/programs/glab.nix
-    ../../modules/home/programs/herdr-plugins.nix
     ../../modules/home/programs/herdr.nix
     ../../modules/home/programs/jq.nix
     ../../modules/home/programs/neovim.nix
@@ -29,7 +27,6 @@
     ../../modules/home/programs/ripgrep.nix
     ../../modules/home/programs/teamwork-graph-cli.nix
     ../../modules/home/programs/uv.nix
-    ../../modules/home/programs/xcodes.nix
     ../../modules/home/programs/zed-editor.nix
     ../../modules/home/programs/zoxide.nix
   ];

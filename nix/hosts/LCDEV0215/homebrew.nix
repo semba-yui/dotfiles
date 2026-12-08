@@ -18,12 +18,9 @@
     };
 
     casks = [
-      "antigravity"
-      "antigravity-cli"
       "chatgpt"
       "claude"
       "cleanshot"
-      "discord"
       "drawio"
       "figma"
       "fork"
@@ -40,7 +37,6 @@
       "orbstack"
       "raycast"
       "slack"
-      "terminal-browser"
       "typora"
       "zed"
       "zoom"

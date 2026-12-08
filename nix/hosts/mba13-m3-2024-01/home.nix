@@ -11,14 +11,12 @@
     ../../modules/home/programs/claude-code.nix
     ../../modules/home/programs/codex.nix
     ../../modules/home/programs/delta.nix
-    ../../modules/home/programs/direnv.nix
     ../../modules/home/programs/eza.nix
     ../../modules/home/programs/fd.nix
     ../../modules/home/programs/fish.nix
     ../../modules/home/programs/fzf.nix
     ../../modules/home/programs/ghostty.nix
     ../../modules/home/programs/git-worktree-runner.nix
-    ../../modules/home/programs/herdr-plugins.nix
     ../../modules/home/programs/herdr.nix
     ../../modules/home/programs/jq.nix
     ../../modules/home/programs/karabiner-us.nix
