@@ -32,7 +32,7 @@ jobs:
 
       # jactionlint の版とチェックサムは mise.toml と mise.lock で固定する。
       - name: Install tools
-        uses: jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c # v5.2.6
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
 
       - name: Check workflows
         run: jactionlint
